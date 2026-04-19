@@ -1,133 +1,226 @@
 # ⚡ DecideNow — Student Decision Assistant
 
-> Stop wondering what to work on. DecideNow analyses your tasks by urgency, importance, and difficulty — then tells you exactly what to do next.
+## 📌 Problem Statement
+
+Students often struggle with **deciding what to work on next** when they have multiple tasks with different deadlines, difficulty levels, and importance.
+
+This leads to:
+
+* Poor prioritization
+* Missed deadlines
+* Inefficient study/work sessions
+
+**DecideNow solves this by acting as an intelligent decision assistant that recommends the most optimal task to focus on.**
 
 ---
 
-## ✨ Features
+## 🎯 Solution
 
-- 🔐 **Authentication** — Email/password signup & login via Firebase Auth
-- 📋 **Task Management** — Full CRUD (create, read, update, delete)
-- ⚡ **Decision Engine** — Scoring algorithm: `(importance × 2) + urgency − difficulty`
-- 🧠 **Smart Insights** — Behavioural patterns like difficulty avoidance, overdue warnings
-- 📊 **Dashboard Stats** — Total / completed / pending / overdue counts
-- 🔄 **Real-time sync** — Firestore onSnapshot keeps everything live
-- 📱 **Responsive** — Works on mobile and desktop
+DecideNow analyzes user tasks based on:
 
----
+* 📅 Deadlines
+* ⭐ Importance
+* ⚙️ Difficulty
 
-## 🚀 Quick Start
+Using a custom scoring system, it:
 
-### Prerequisites
-- Node.js ≥ 18
-- A Firebase project (see `FIREBASE_SETUP.md`)
-
-### 1. Install dependencies
-```bash
-npm install
-```
-
-### 2. Configure Firebase
-Edit `src/services/firebase.js` and paste your Firebase config.  
-See `FIREBASE_SETUP.md` for the full walkthrough.
-
-### 3. Start development server
-```bash
-npm run dev
-# → http://localhost:5173
-```
-
-### 4. Build for production
-```bash
-npm run build
-# Output in /dist
-```
+* Recommends the **best task to work on**
+* Provides **insights** about workload
+* Helps users make **data-driven decisions**
 
 ---
 
-## 🌐 Deploy to Vercel
+## 👤 Target Users
 
-**Option A — Vercel CLI**
-```bash
-npm install -g vercel
-vercel
-# Framework: Vite  |  Output: dist
-```
-
-**Option B — GitHub + Vercel Dashboard**
-1. Push this repo to GitHub
-2. Go to [vercel.com](https://vercel.com) → Import project → select repo
-3. Framework preset: **Vite**
-4. Click **Deploy**
+* Students managing assignments/projects
+* Developers managing tasks
+* Anyone struggling with prioritization
 
 ---
 
-## 📁 Project Structure
+## 🚀 Features
+
+### 🔐 Authentication
+
+* User Signup/Login using Firebase Authentication
+* Secure user sessions
+* Protected routes
+
+### 📋 Task Management (CRUD)
+
+* Add tasks
+* Edit tasks
+* Delete tasks
+* Mark tasks as completed
+
+### 🧠 Smart Decision Engine
+
+* Calculates priority score based on:
+
+  * urgency (deadline)
+  * importance
+  * difficulty
+* Recommends the best task dynamically
+
+### 📊 Dashboard
+
+* Task statistics:
+
+  * Total tasks
+  * Completed
+  * Pending
+  * Overdue
+* Smart insights for better productivity
+
+### ⚡ Real-time Updates
+
+* Firestore real-time sync
+* Instant UI updates
+
+### 🎨 UI/UX
+
+* Clean and responsive design
+* Mobile + Desktop friendly
+* Smooth interactions
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React (Vite)
+* Tailwind CSS
+* React Router
+
+### Backend (BaaS)
+
+* Firebase Authentication
+* Firestore Database
+
+---
+
+## 🧱 Project Structure
 
 ```
 src/
-├── components/
-│   ├── ui/
-│   │   ├── Navbar.jsx          # Top nav with logout
-│   │   └── LoadingSpinner.jsx  # Reusable spinner
-│   ├── tasks/
-│   │   ├── TaskForm.jsx        # Create / edit form
-│   │   ├── TaskList.jsx        # Filtered list with tabs
-│   │   └── TaskItem.jsx        # Single task card
-│   └── ProtectedRoute.jsx      # Auth guard
-├── context/
-│   ├── AuthContext.jsx         # Firebase auth state
-│   └── TaskContext.jsx         # Task CRUD + Firestore listener
-├── hooks/
-│   └── useDecision.js          # useMemo-powered decision logic
-├── pages/
-│   ├── Login.jsx
-│   ├── Signup.jsx
-│   └── Dashboard.jsx
-├── services/
-│   ├── firebase.js             # Firebase app init
-│   └── taskService.js          # All Firestore operations
-├── utils/
-│   ├── decisionEngine.js       # Scoring & insight algorithms
-│   └── formatters.js           # Date & display helpers
-├── App.jsx                     # Router + lazy loading
-├── main.jsx                    # React root
-└── index.css                   # Tailwind + custom styles
+├── components/     # Reusable UI components
+├── pages/          # Route-based pages (Login, Dashboard)
+├── context/        # Global state (Auth, Tasks)
+├── hooks/          # Custom hooks (decision logic)
+├── services/       # Firebase API calls
+├── utils/          # Helper functions
 ```
 
 ---
 
-## 🧮 Decision Algorithm
+## 🧠 How the Decision Engine Works
+
+Each task is assigned a **priority score** based on:
+
+* Deadline proximity (urgent tasks get higher score)
+* Importance level
+* Difficulty level
+
+The task with the **highest score is recommended**.
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone the repository
 
 ```
-score = (importance × 2) + urgency − difficulty
+git clone https://github.com/your-username/decide-now.git
+cd decide-now
+```
 
-urgency:
-  overdue      → 10
-  < 24 hours   → 9
-  < 48 hours   → 7
-  < 72 hours   → 5
-  < 1 week     → 3
-  no deadline  → 1
+### 2. Install dependencies
 
-Score range: 0 – 19  (higher = do this first)
+```
+npm install
+```
+
+### 3. Setup Firebase
+
+* Create a Firebase project
+* Enable Authentication (Email/Password)
+* Enable Firestore Database
+
+Create a `.env` file:
+
+```
+VITE_FIREBASE_API_KEY=your_key
+VITE_FIREBASE_AUTH_DOMAIN=your_domain
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_id
+VITE_FIREBASE_APP_ID=your_app_id
 ```
 
 ---
 
-## 🛠 Tech Stack
+### 4. Run the project
 
-| Layer | Tech |
-|---|---|
-| UI | React 18, Tailwind CSS |
-| Routing | React Router v6 |
-| State | Context API + custom hooks |
-| Backend | Firebase Auth + Firestore |
-| Build | Vite |
-| Fonts | Syne, DM Sans, JetBrains Mono |
+```
+npm run dev
+```
 
 ---
 
-## 📄 License
+## 🔐 Firestore Structure
 
-MIT — free to use, modify, and distribute.
+```
+users
+ └── userId
+      └── tasks
+           └── taskId
+```
+
+---
+
+## 📦 Deployment
+
+You can deploy using:
+
+* Vercel
+* Netlify
+
+---
+
+## 🎥 Demo
+
+(Add your demo video link here)
+
+---
+
+## ⚖️ Evaluation Highlights
+
+* ✅ Real-world problem solving
+* ✅ Strong React fundamentals
+* ✅ Backend integration (Firebase)
+* ✅ Clean architecture
+* ✅ Smart decision logic
+
+---
+
+## 🚀 Future Improvements
+
+* AI-based smarter recommendations
+* Calendar integration
+* Notifications/reminders
+* Collaboration features
+
+---
+
+## 🙌 Author
+
+**Diya Bhadane**
+
+---
+
+## 💡 Final Note
+
+This project is built as a **production-level application** focusing on solving a real problem, not just showcasing UI.
+
+---
